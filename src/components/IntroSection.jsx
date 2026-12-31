@@ -4,8 +4,8 @@ import PlayerStats from "./PlayerStats.jsx";
 
 const playerStats = {
   height: "178 cm / 5'10\"",
-  "shoe size": "us 9.5 / eu 42",
   wingspan: "182 cm / 6'",
+  "shoe size": "us 9.5 / eu 42",
   touch: "310 cm / 10'2\"",
   temperament: "fiery",
   strengths: "unstoppable",
@@ -32,8 +32,10 @@ function IntroSection() {
           alt=""
           aria-hidden="true"
         />
-        <PlayerStats stats={playerStats} />
-        <IntroCard onFightClick={scrollToBookTime} />
+        <div className="intro__details">
+          <PlayerStats stats={playerStats} />
+          <IntroCard onFightClick={scrollToBookTime} />
+        </div>
       </div>
     </section>
   );

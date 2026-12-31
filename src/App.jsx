@@ -4,6 +4,7 @@ import CommunitySection from "./components/CommunitySection.jsx";
 import GamingSection from "./components/GamingSection.jsx";
 import IntroSection from "./components/IntroSection.jsx";
 import NavBar from "./components/NavBar.jsx";
+import ProjectsSection from "./components/ProjectsSection.jsx";
 import SiteFooter from "./components/SiteFooter.jsx";
 import WorkSection from "./components/WorkSection.jsx";
 
@@ -13,10 +14,11 @@ function App() {
       <NavBar />
       <main>
         <IntroSection />
-        <BookingSection />
         <GamingSection />
         <WorkSection />
         <CommunitySection />
+        <ProjectsSection />
+        <BookingSection />
       </main>
       <SiteFooter />
     </>

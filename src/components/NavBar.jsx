@@ -4,6 +4,7 @@ const navigationItems = [
   { label: "gaming", href: "#gaming" },
   { label: "work", href: "#work" },
   { label: "community", href: "#community" },
+  { label: "projects", href: "#projects" },
 ];
 
 function NavBar() {

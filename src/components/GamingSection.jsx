@@ -100,7 +100,12 @@ function GamingSection() {
       <div className="portal-section__inner gaming-section__inner page-width">
         <div className="portal-section__heading">
           <p className="eyebrow">01 / gaming</p>
-          <h2 id="gaming-heading">gaming</h2>
+          <div className="gaming-section__title-row">
+            <h2 id="gaming-heading">gaming</h2>
+            <a className="gaming-section__fight" href="#book">
+              fight <ArrowIcon />
+            </a>
+          </div>
           <p className="portal-section__subtitle">
             a moving man will meet his luck, and one that moves at high speed can get really lucky
           </p>
