@@ -103,27 +103,6 @@ button:focus-visible {
   color: var(--accent);
 }
 
-.navbar__book {
-  display: inline-flex;
-  min-height: 36px;
-  align-items: center;
-  gap: 7px;
-  padding-inline: 12px;
-  border: 1px solid var(--accent);
-  border-radius: 5px;
-  color: var(--accent);
-  transition: background 150ms ease, color 150ms ease;
-}
-
-.navbar__book:hover {
-  background: var(--accent);
-  color: #0e0e10;
-}
-
-.navbar__book span {
-  font-size: 14px;
-}
-
 .eyebrow {
   margin: 0;
   color: var(--muted);
@@ -138,14 +117,10 @@ button:focus-visible {
   position: relative;
   height: calc(150vh - var(--site-header-height));
   background-color: var(--background);
-  transition: background-color 600ms ease;
-}
-
-.intro--alias {
-  background-color: #151616;
 }
 
 .intro__stage {
+  --intro-card-height: clamp(130px, 18vw, 230px);
   position: sticky;
   top: var(--site-header-height);
   height: calc(100vh - var(--site-header-height));
@@ -156,33 +131,210 @@ button:focus-visible {
   width: min(var(--page-width), calc(100% - 64px));
 }
 
-.intro__name {
+.intro__coach {
   position: absolute;
-  top: 44px;
-  left: 0;
-  width: max-content;
+  right: calc(50% + 1rem);
+  bottom: 1rem;
+  left: auto;
+  z-index: 1;
+  width: min(45vw, 420px);
+  max-width: 50vw;
+  max-height: calc(100% - 2rem);
+  object-fit: contain;
+  object-position: right bottom;
+  pointer-events: none;
+}
+
+.intro-card {
+  --card-inset: clamp(14px, 2.4vw, 30px);
+  position: absolute;
+  right: 0;
+  bottom: 1rem;
+  height: var(--intro-card-height);
+  left: calc(50% + 1rem);
+  right: auto;
+  z-index: 2;
+  width: calc(37.5% - 0.75rem);
+  perspective: 1200px;
+}
+
+.intro-card__flip-trigger {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.intro-card__inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transform-style: preserve-3d;
+  transition: transform 900ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.intro-card__inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.intro-card__face {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.intro-card__panel {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  padding: var(--card-inset);
+}
+
+.intro-card__panel::before {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  background: rgba(22, 22, 25, 0.88);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.2);
+  content: "";
+  pointer-events: none;
+}
+
+.intro-card__panel > * {
+  position: relative;
+  z-index: 1;
+}
+
+.intro-card:hover .intro-card__panel::before {
+  animation: intro-card-edge-pulse 1500ms ease-in-out infinite;
+}
+
+.intro-card__face--esarel {
+  transform: rotateY(180deg);
+}
+
+.intro-card__name {
+  max-width: 100%;
   margin: 0;
   color: var(--text);
-  font-size: clamp(34px, 5.4vw, 72px);
+  font-size: clamp(16px, 3vw, 40.5px);
   font-weight: 400;
   letter-spacing: -0.08em;
   line-height: 1.15;
-  transition: top 600ms ease, left 600ms ease, transform 600ms ease;
 }
 
-.intro__highlight {
-  color: var(--accent);
-  transition: color 600ms ease;
+.intro-card__name-link {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  pointer-events: auto;
+  transition: transform 200ms ease;
 }
 
-.intro--alias .intro__name {
-  top: calc(100% - 36px);
-  left: 100%;
-  transform: translate(-100%, -100%);
+.intro-card__name-link:hover {
+  transform: translateY(-2px);
 }
 
-.intro--alias .intro__highlight {
+.intro-card__face--derick .intro-card__name-link span {
+  color: #fdd5df;
+}
+
+.intro-card__face--esarel .intro-card__name-link {
   color: #b3e5fc;
+}
+
+.intro__player-stats {
+  position: absolute;
+  top: 1rem;
+  right: 0;
+  bottom: calc(var(--intro-card-height) + 2rem);
+  left: calc(50% + 1rem);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin: 0;
+  padding-block: clamp(12px, 2vh, 24px);
+  color: var(--text);
+}
+
+.intro__player-stat dt {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.intro__player-stat dd {
+  margin: 5px 0 0;
+  font-size: clamp(12px, 1.4vw, 16px);
+  line-height: 1.5;
+}
+
+.intro-card__cta {
+  --cta-color: #fdd5df;
+  display: inline-flex;
+  min-height: 48px;
+  width: fit-content;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 5px;
+  color: var(--cta-color);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  margin-top: auto;
+  position: relative;
+  z-index: 1;
+  pointer-events: auto;
+  transition: background 150ms ease, color 150ms ease;
+}
+
+.intro-card__cta:hover {
+  background: var(--cta-color);
+  color: #0e0e10;
+}
+
+.intro-card__cta span {
+  font-size: 16px;
+}
+
+.intro-card__cta--book {
+  --cta-color: #fdd5df;
+}
+
+.intro-card__cta--fight {
+  --cta-color: #b3e5fc;
+}
+
+@keyframes intro-card-edge-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(0.98);
+  }
 }
 
 .booking-section {
@@ -639,10 +791,6 @@ button:focus-visible {
     font-size: 10px;
   }
 
-  .intro__name {
-    font-size: clamp(30px, 8vw, 42px);
-  }
-
   .booking-layout {
     grid-template-columns: 1fr minmax(320px, 430px);
     gap: 25px;
@@ -688,6 +836,44 @@ button:focus-visible {
 @media (max-width: 540px) {
   :root {
     --site-header-height: 89px;
+  }
+
+  .intro__stage {
+    --intro-card-height: clamp(105px, 30vw, 160px);
+  }
+
+  .intro-card {
+    --card-inset: 12px;
+    right: 0;
+    width: auto;
+  }
+
+  .intro-card__name {
+    font-size: clamp(15px, 4vw, 20px);
+  }
+
+  .intro__player-stats {
+    padding-block: 8px;
+  }
+
+  .intro__player-stat dt {
+    font-size: 8px;
+  }
+
+  .intro__player-stat dd {
+    margin-top: 2px;
+    font-size: 11px;
+  }
+
+  .intro-card__cta {
+    min-height: 40px;
+    gap: 4px;
+    padding: 6px;
+    font-size: 11px;
+  }
+
+  .intro-card__cta span {
+    font-size: 12px;
   }
 
   .page-width {
@@ -785,12 +971,31 @@ button:focus-visible {
 }
 
 @media (max-width: 360px) {
+  body {
+    min-width: 0;
+  }
+
   .intro__stage.page-width {
     width: calc(100% - 48px);
   }
 
-  .intro__name {
-    font-size: clamp(26px, 8.5vw, 32px);
+  .intro__stage {
+    --intro-card-height: 105px;
+  }
+
+  .intro-card__name {
+    font-size: 14px;
+  }
+
+  .intro-card__cta {
+    min-height: 36px;
+    gap: 3px;
+    padding: 4px 5px;
+    font-size: 9px;
+  }
+
+  .intro-card__cta span {
+    font-size: 10px;
   }
 
   .navbar__links {
@@ -799,11 +1004,21 @@ button:focus-visible {
   }
 
   .calendly-frame {
-    width: 100vw;
-    min-width: 320px;
+    width: calc(100% + 36px);
+    min-width: 0;
     max-width: none;
-    margin-left: calc((100% - 100vw) / 2);
+    margin-left: -18px;
     border-radius: 0;
+  }
+
+  .calendly-inline-widget {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .calendly-inline-widget iframe {
+    width: 100% !important;
+    min-width: 0 !important;
   }
 
 }
@@ -814,5 +1029,9 @@ button:focus-visible {
   *::after {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .intro-card:hover .intro-card__panel::before {
+    animation: none;
   }
 }

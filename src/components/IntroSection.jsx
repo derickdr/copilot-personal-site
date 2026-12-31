@@ -1,46 +1,39 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useRef } from "react";
+import IntroCard from "./IntroCard.jsx";
+import PlayerStats from "./PlayerStats.jsx";
+
+const playerStats = {
+  height: "178 cm / 5'10\"",
+  "shoe size": "us 9.5 / eu 42",
+  wingspan: "182 cm / 6'",
+  touch: "310 cm / 10'2\"",
+  temperament: "fiery",
+  strengths: "unstoppable",
+  weaknesses: "distractable",
+};
 
 function IntroSection() {
   const sectionRef = useRef(null);
-  const stageRef = useRef(null);
-  const [isAliasPhase, setIsAliasPhase] = useState(false);
 
-  useEffect(() => {
-    function updatePhase() {
-      const section = sectionRef.current;
-      const stage = stageRef.current;
-      if (!section || !stage) return;
+  function scrollToBookTime() {
+    const section = sectionRef.current;
+    if (!section) return;
 
-      const sectionTop = section.getBoundingClientRect().top + window.scrollY;
-      const scrollableDistance = section.offsetHeight - stage.offsetHeight;
-      setIsAliasPhase(window.scrollY - sectionTop >= scrollableDistance / 2);
-    }
-
-    updatePhase();
-    window.addEventListener("scroll", updatePhase, { passive: true });
-    window.addEventListener("resize", updatePhase);
-    return () => {
-      window.removeEventListener("scroll", updatePhase);
-      window.removeEventListener("resize", updatePhase);
-    };
-  }, []);
+    const sectionTop = section.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({ top: sectionTop, behavior: "smooth" });
+  }
 
   return (
-    <section
-      className={`intro${isAliasPhase ? " intro--alias" : ""}`}
-      id="home"
-      ref={sectionRef}
-    >
-      <div className="intro__stage page-width" ref={stageRef}>
-        <h1 className="intro__name">
-          {isAliasPhase ? (
-            <span className="intro__highlight">esarel</span>
-          ) : (
-            <>
-              derick <span className="intro__highlight">del rosario</span>
-            </>
-          )}
-        </h1>
+    <section className="intro" id="home" ref={sectionRef}>
+      <div className="intro__stage page-width">
+        <img
+          className="intro__coach"
+          src="/images/coach-full-body.png"
+          alt=""
+          aria-hidden="true"
+        />
+        <PlayerStats stats={playerStats} />
+        <IntroCard onFightClick={scrollToBookTime} />
       </div>
     </section>
   );

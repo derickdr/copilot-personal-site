@@ -20,7 +20,6 @@ function NavBar() {
               {item.label}
             </a>
           ))}
-          <a className="navbar__book" href="#book">book a time <span aria-hidden="true">↗</span></a>
         </div>
       </nav>
     </header>
