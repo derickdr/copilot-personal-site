@@ -59,36 +59,119 @@ button:focus-visible {
 }
 
 .navbar {
-  display: flex;
+  display: grid;
+  grid-template-rows: 36px 32px;
   min-height: 76px;
   align-items: center;
-  justify-content: space-between;
-  gap: 30px;
+  padding-block: 4px;
+}
+
+.navbar--derick {
+  --persona-accent: #fdd5df;
+  --accent: #fdd5df;
+}
+
+.navbar--esarel {
+  --persona-accent: #b3e5fc;
+  --accent: #b3e5fc;
 }
 
 .navbar__brand {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  flex-shrink: 0;
-  font-size: 13px;
-  font-weight: 400;
-  letter-spacing: -0.035em;
+  display: grid;
+  grid-row: 2;
+  grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr);
+  align-items: center;
+  width: 100%;
 }
 
-.navbar__alias {
+.navbar__persona--derick {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: end;
+  margin-right: 8px;
+}
+
+.navbar__persona--esarel {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: start;
+  margin-left: 8px;
+}
+
+.navbar__persona {
+  position: relative;
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
   color: var(--muted);
-  font-size: 9px;
+  cursor: pointer;
+  font-size: 15px;
   font-weight: 400;
-  letter-spacing: 0.08em;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+  transition: color 150ms ease, font-size 150ms ease;
+}
+
+.navbar__persona.is-selected {
+  color: var(--persona-accent);
+  font-size: 15px;
+}
+
+.navbar__persona:not(.is-selected) {
+  font-size: 11px;
+}
+
+.navbar__persona:not(.is-selected):hover {
+  color: var(--text);
+}
+
+.navbar__persona-radio:focus-visible + span {
+  border-radius: 2px;
+  outline: 2px solid var(--persona-accent);
+  outline-offset: 3px;
+}
+
+.navbar__persona-radio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.navbar__home {
+  display: grid;
+  width: 20px;
+  height: 20px;
+  grid-column: 2;
+  grid-row: 1;
+  flex: none;
+  justify-self: center;
+  place-items: center;
+  color: var(--persona-accent);
+}
+
+.navbar__home svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
 }
 
 .navbar__links {
   display: flex;
+  grid-row: 1;
   align-items: center;
+  justify-content: center;
   gap: clamp(10px, 2vw, 24px);
   color: #d3d5d9;
-  font-size: 11px;
+  font-size: 13px;
+  width: 100%;
 }
 
 .navbar__section {
@@ -120,7 +203,6 @@ button:focus-visible {
 }
 
 .intro__stage {
-  --intro-card-height: clamp(130px, 18vw, 230px);
   position: sticky;
   top: var(--site-header-height);
   height: calc(100vh - var(--site-header-height));
@@ -156,84 +238,14 @@ button:focus-visible {
   gap: 1rem;
 }
 
-.intro-card {
-  --card-inset: clamp(14px, 2.4vw, 30px);
-  position: relative;
-  flex: none;
-  height: var(--intro-card-height);
-  width: 75%;
-  perspective: 1200px;
-}
-
-.intro-card__flip-trigger {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  width: 100%;
-  height: 100%;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-}
-
-.intro-card__inner {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  transform-style: preserve-3d;
-  transition: transform 900ms cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.intro-card__inner.is-flipped {
-  transform: rotateY(180deg);
-}
-
-.intro-card__face {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-
-.intro-card__panel {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
+.intro__identity {
   display: flex;
+  min-width: 0;
   flex-direction: column;
-  padding: var(--card-inset);
+  gap: 2px;
 }
 
-.intro-card__panel::before {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 12px;
-  background: rgba(22, 22, 25, 0.88);
-  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.2);
-  content: "";
-  pointer-events: none;
-}
-
-.intro-card__panel > * {
-  position: relative;
-  z-index: 1;
-}
-
-.intro-card:hover .intro-card__panel::before {
-  animation: intro-card-edge-pulse 1500ms ease-in-out infinite;
-}
-
-.intro-card__face--esarel {
-  transform: rotateY(180deg);
-}
-
-.intro-card__name {
+.intro__hero-name {
   max-width: 100%;
   margin: 0;
   color: var(--text);
@@ -243,30 +255,23 @@ button:focus-visible {
   line-height: 1.15;
 }
 
-.intro-card__name-link {
-  position: relative;
-  z-index: 1;
-  display: block;
-  width: max-content;
-  max-width: 100%;
-  pointer-events: auto;
-  transition: transform 200ms ease;
+.intro__pronouns {
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(9px, 0.9vw, 11px);
+  line-height: 1.5;
 }
 
-.intro-card__name-link:hover {
-  transform: translateY(-2px);
-}
-
-.intro-card__face--derick .intro-card__name-link span {
+.intro__hero-name span {
   color: #fdd5df;
   white-space: nowrap;
 }
 
-.intro-card__face--esarel .intro-card__name-link {
+.intro__hero-name--esarel {
   color: #b3e5fc;
 }
 
-.intro__player-stats {
+.intro__stats {
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
@@ -277,68 +282,27 @@ button:focus-visible {
   color: var(--text);
 }
 
-.intro__player-stat dt {
+.intro__stat dt {
   color: var(--muted);
   font-size: 10px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
-.intro__player-stat dd {
+.intro__stat dd {
   margin: 5px 0 0;
   font-size: calc(clamp(12px, 1.4vw, 16px) - 1pt);
   line-height: 1.5;
 }
 
-.intro-card__cta {
-  --cta-color: #fdd5df;
-  display: inline-flex;
-  min-height: 48px;
-  width: fit-content;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 16px;
-  background: transparent;
-  border: 1px solid currentColor;
-  border-radius: 5px;
-  color: var(--cta-color);
-  cursor: pointer;
-  font-family: inherit;
-  font-size: 13px;
-  letter-spacing: 0.02em;
-  margin-top: auto;
-  position: relative;
-  z-index: 1;
-  pointer-events: auto;
-  transition: background 150ms ease, color 150ms ease;
+.intro__gamer-stats a {
+  color: inherit;
+  text-decoration-color: rgba(179, 229, 252, 0.55);
+  text-underline-offset: 2px;
 }
 
-.intro-card__cta:hover {
-  background: var(--cta-color);
-  color: #0e0e10;
-}
-
-.intro-card__cta span {
-  font-size: 16px;
-}
-
-.intro-card__cta--book {
-  --cta-color: #fdd5df;
-}
-
-.intro-card__cta--fight {
-  --cta-color: #b3e5fc;
-}
-
-@keyframes intro-card-edge-pulse {
-  0%,
-  100% {
-    transform: scale(1);
-  }
-
-  50% {
-    transform: scale(0.98);
-  }
+.intro__gamer-stats a:hover {
+  color: #b3e5fc;
 }
 
 .booking-section {
@@ -663,6 +627,23 @@ button:focus-visible {
   justify-content: space-between;
 }
 
+.portal-section--about {
+  background: #141418;
+}
+
+.about-section__profile {
+  width: min(760px, 100%);
+  margin-top: clamp(32px, 6vh, 64px);
+  padding: clamp(24px, 4vw, 40px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #0e0e10;
+}
+
+.about-section__profile .intro__stats {
+  gap: clamp(10px, 1.2vh, 14px);
+}
+
 .projects-changelog {
   width: min(760px, 100%);
   margin-top: clamp(32px, 6vh, 64px);
@@ -839,21 +820,16 @@ button:focus-visible {
 
 @media (max-width: 760px) {
   :root {
-    --site-header-height: 71px;
+    --site-header-height: 77px;
   }
 
   .page-width {
     width: min(100% - 40px, 560px);
   }
 
-  .navbar {
-    min-height: 70px;
-    gap: 16px;
-  }
-
   .navbar__links {
     gap: 16px;
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .booking-layout {
@@ -900,68 +876,38 @@ button:focus-visible {
 
 @media (max-width: 540px) {
   :root {
-    --site-header-height: 89px;
+    --site-header-height: 77px;
   }
 
-  .intro__stage {
-    --intro-card-height: clamp(105px, 30vw, 160px);
-  }
-
-  .intro-card {
-    --card-inset: 12px;
-    width: 100%;
-  }
-
-  .intro-card__name {
+  .intro__hero-name {
     font-size: clamp(15px, 4vw, 20px);
   }
 
-  .intro__player-stats {
+  .intro__stats {
     gap: 4px;
   }
 
-  .intro__player-stat dt {
+  .intro__stat dt {
     font-size: 8px;
   }
 
-  .intro__player-stat dd {
+  .intro__stat dd {
     margin-top: 2px;
     font-size: calc(11px - 1pt);
-  }
-
-  .intro-card__cta {
-    min-height: 40px;
-    gap: 4px;
-    padding: 6px;
-    font-size: 11px;
-  }
-
-  .intro-card__cta span {
-    font-size: 12px;
   }
 
   .page-width {
     width: calc(100% - 36px);
   }
 
-  .navbar {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 12px;
-    padding-block: 13px;
-  }
-
-  .navbar__brand {
-    flex-direction: row;
-    align-items: baseline;
-    gap: 9px;
-  }
-
   .navbar__links {
-    width: 100%;
     justify-content: space-between;
-    gap: 12px;
-    font-size: 10px;
+    gap: clamp(5px, 1.8vw, 10px);
+    font-size: clamp(14px, 3.8vw, 15px);
+  }
+
+  .navbar__section {
+    padding-inline: 3px;
   }
 
   .booking-layout {
@@ -1039,32 +985,25 @@ button:focus-visible {
     min-width: 0;
   }
 
+  .navbar__persona.is-selected {
+    font-size: clamp(13px, 4vw, 14.4px);
+  }
+
   .intro__stage.page-width {
     width: calc(100% - 48px);
   }
 
-  .intro__stage {
-    --intro-card-height: 105px;
-  }
-
-  .intro-card__name {
+  .intro__hero-name {
     font-size: 14px;
   }
 
-  .intro-card__cta {
-    min-height: 36px;
-    gap: 3px;
-    padding: 4px 5px;
-    font-size: 9px;
-  }
-
-  .intro-card__cta span {
-    font-size: 10px;
-  }
-
   .navbar__links {
-    gap: 8px;
-    font-size: 9px;
+    gap: 3px;
+    font-size: 14px;
+  }
+
+  .navbar__section {
+    padding-inline: 1px;
   }
 
   .calendly-frame {
@@ -1095,7 +1034,4 @@ button:focus-visible {
     transition-duration: 0.01ms !important;
   }
 
-  .intro-card:hover .intro-card__panel::before {
-    animation: none;
-  }
 }

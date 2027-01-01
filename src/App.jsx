@@ -1,4 +1,5 @@
-import React from "react";
+import React, { useState } from "react";
+import AboutSection from "./components/AboutSection.jsx";
 import BookingSection from "./components/BookingSection.jsx";
 import CommunitySection from "./components/CommunitySection.jsx";
 import GamingSection from "./components/GamingSection.jsx";
@@ -9,15 +10,17 @@ import SiteFooter from "./components/SiteFooter.jsx";
 import WorkSection from "./components/WorkSection.jsx";
 
 function App() {
+  const [persona, setPersona] = useState("derick");
+
   return (
     <>
-      <NavBar />
+      <NavBar activePersona={persona} onPersonaChange={setPersona} />
       <main>
-        <IntroSection />
-        <GamingSection />
-        <WorkSection />
+        <IntroSection persona={persona} />
+        {persona === "esarel" ? <GamingSection /> : <WorkSection />}
         <CommunitySection />
         <ProjectsSection />
+        <AboutSection persona={persona} />
         <BookingSection />
       </main>
       <SiteFooter />
