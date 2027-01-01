@@ -2,7 +2,7 @@ import React from "react";
 import GamerStats from "./GamerStats.jsx";
 import PlayerStats from "./PlayerStats.jsx";
 
-function AboutSection({ persona }) {
+function AboutSection({ ego }) {
   return (
     <section className="portal-section portal-section--about" id="about" aria-labelledby="about-heading">
       <div className="portal-section__inner about-section__inner page-width">
@@ -11,7 +11,7 @@ function AboutSection({ persona }) {
           <h2 id="about-heading">about</h2>
         </div>
         <div className="about-section__profile">
-          {persona === "esarel" ? <GamerStats /> : <PlayerStats />}
+          {ego === "esarel" ? <GamerStats /> : <PlayerStats />}
         </div>
       </div>
     </section>

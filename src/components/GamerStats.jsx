@@ -11,8 +11,8 @@ const gamerStats = [
   },
   { label: "kbd", value: "kbd8x mkii" },
   { label: "mouse", value: "logitech g502x / g903 hero" },
-  { label: "strengths", value: "navigation mechanics, concurrent processing & operating speed" },
-  { label: "weaknesses", value: "decisionmaking, precise control" },
+  { label: "strengths", value: "early - early mid-game | navigation mechanics, information processing speed" },
+  { label: "weaknesses", value: "later middle-game, late-game | decisionmaking, precise combat control" },
 ];
 
 function GamerStats() {

@@ -67,38 +67,25 @@ button:focus-visible {
 }
 
 .navbar--derick {
-  --persona-accent: #fdd5df;
+  --ego-accent: #fdd5df;
   --accent: #fdd5df;
 }
 
 .navbar--esarel {
-  --persona-accent: #b3e5fc;
+  --ego-accent: #b3e5fc;
   --accent: #b3e5fc;
 }
 
 .navbar__brand {
-  display: grid;
+  display: flex;
   grid-row: 2;
-  grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr);
   align-items: center;
+  justify-content: center;
+  gap: 12px;
   width: 100%;
 }
 
-.navbar__persona--derick {
-  grid-column: 1;
-  grid-row: 1;
-  justify-self: end;
-  margin-right: 8px;
-}
-
-.navbar__persona--esarel {
-  grid-column: 3;
-  grid-row: 1;
-  justify-self: start;
-  margin-left: 8px;
-}
-
-.navbar__persona {
+.navbar__ego {
   position: relative;
   display: inline-flex;
   min-height: 32px;
@@ -112,26 +99,26 @@ button:focus-visible {
   transition: color 150ms ease, font-size 150ms ease;
 }
 
-.navbar__persona.is-selected {
-  color: var(--persona-accent);
+.navbar__ego.is-selected {
+  color: var(--ego-accent);
   font-size: 15px;
 }
 
-.navbar__persona:not(.is-selected) {
+.navbar__ego:not(.is-selected) {
   font-size: 11px;
 }
 
-.navbar__persona:not(.is-selected):hover {
+.navbar__ego:not(.is-selected):hover {
   color: var(--text);
 }
 
-.navbar__persona-radio:focus-visible + span {
+.navbar__ego-radio:focus-visible + span {
   border-radius: 2px;
-  outline: 2px solid var(--persona-accent);
+  outline: 2px solid var(--ego-accent);
   outline-offset: 3px;
 }
 
-.navbar__persona-radio {
+.navbar__ego-radio {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -145,12 +132,9 @@ button:focus-visible {
   display: grid;
   width: 20px;
   height: 20px;
-  grid-column: 2;
-  grid-row: 1;
   flex: none;
-  justify-self: center;
   place-items: center;
-  color: var(--persona-accent);
+  color: var(--ego-accent);
 }
 
 .navbar__home svg {
@@ -985,7 +969,7 @@ button:focus-visible {
     min-width: 0;
   }
 
-  .navbar__persona.is-selected {
+  .navbar__ego.is-selected {
     font-size: clamp(13px, 4vw, 14.4px);
   }
 

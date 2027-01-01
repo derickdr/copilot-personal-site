@@ -6,16 +6,16 @@ const sharedNavigationItems = [
   { label: "about", href: "#about" },
 ];
 
-function NavBar({ activePersona, onPersonaChange }) {
+function NavBar({ activeEgo, onEgoChange }) {
   const selectedNavigationItem =
-    activePersona === "esarel"
+    activeEgo === "esarel"
       ? { label: "gaming", href: "#gaming" }
       : { label: "work", href: "#work" };
   const navigationItems = [selectedNavigationItem, ...sharedNavigationItems];
 
   return (
     <header className="site-header">
-      <nav className={`navbar navbar--${activePersona} page-width`} aria-label="main navigation">
+      <nav className={`navbar navbar--${activeEgo} page-width`} aria-label="main navigation">
         <div className="navbar__links">
           {navigationItems.map((item) => (
             <a className="navbar__section" href={item.href} key={item.href}>
@@ -25,15 +25,15 @@ function NavBar({ activePersona, onPersonaChange }) {
         </div>
         <div className="navbar__brand">
           <label
-            className={`navbar__persona navbar__persona--derick${activePersona === "derick" ? " is-selected" : ""}`}
+            className={`navbar__ego navbar__ego--derick${activeEgo === "derick" ? " is-selected" : ""}`}
           >
             <input
-              className="navbar__persona-radio"
+              className="navbar__ego-radio"
               type="radio"
-              name="site-persona"
+              name="site-ego"
               value="derick"
-              checked={activePersona === "derick"}
-              onChange={() => onPersonaChange("derick")}
+              checked={activeEgo === "derick"}
+              onChange={() => onEgoChange("derick")}
             />
             <span>derick del rosario</span>
           </label>
@@ -43,15 +43,15 @@ function NavBar({ activePersona, onPersonaChange }) {
             </svg>
           </a>
           <label
-            className={`navbar__persona navbar__persona--esarel${activePersona === "esarel" ? " is-selected" : ""}`}
+            className={`navbar__ego navbar__ego--esarel${activeEgo === "esarel" ? " is-selected" : ""}`}
           >
             <input
-              className="navbar__persona-radio"
+              className="navbar__ego-radio"
               type="radio"
-              name="site-persona"
+              name="site-ego"
               value="esarel"
-              checked={activePersona === "esarel"}
-              onChange={() => onPersonaChange("esarel")}
+              checked={activeEgo === "esarel"}
+              onChange={() => onEgoChange("esarel")}
             />
             <span>esarel</span>
           </label>

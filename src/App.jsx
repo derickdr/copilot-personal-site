@@ -10,17 +10,17 @@ import SiteFooter from "./components/SiteFooter.jsx";
 import WorkSection from "./components/WorkSection.jsx";
 
 function App() {
-  const [persona, setPersona] = useState("derick");
+  const [ego, setEgo] = useState("derick");
 
   return (
     <>
-      <NavBar activePersona={persona} onPersonaChange={setPersona} />
+      <NavBar activeEgo={ego} onEgoChange={setEgo} />
       <main>
-        <IntroSection persona={persona} />
-        {persona === "esarel" ? <GamingSection /> : <WorkSection />}
+        <IntroSection ego={ego} />
+        {ego === "esarel" ? <GamingSection /> : <WorkSection />}
         <CommunitySection />
         <ProjectsSection />
-        <AboutSection persona={persona} />
+        <AboutSection ego={ego} />
         <BookingSection />
       </main>
       <SiteFooter />

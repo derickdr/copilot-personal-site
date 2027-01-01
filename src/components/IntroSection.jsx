@@ -2,7 +2,7 @@ import React from "react";
 import GamerStats from "./GamerStats.jsx";
 import PlayerStats from "./PlayerStats.jsx";
 
-function IntroSection({ persona }) {
+function IntroSection({ ego }) {
   return (
     <section className="intro" id="home">
       <div className="intro__stage page-width">
@@ -14,14 +14,14 @@ function IntroSection({ persona }) {
         />
         <div className="intro__details">
           <div className="intro__identity">
-            <h1 className={`intro__hero-name${persona === "esarel" ? " intro__hero-name--esarel" : ""}`}>
-              {persona === "esarel" ? "esarel" : <>derick <span>del rosario</span></>}
+            <h1 className={`intro__hero-name${ego === "esarel" ? " intro__hero-name--esarel" : ""}`}>
+              {ego === "esarel" ? "esarel" : <>derick <span>del rosario</span></>}
             </h1>
             <p className="intro__pronouns">
-              {persona === "esarel" ? "pronouns: phasing mode / transport mode" : "pronouns: he / him"}
+              {ego === "esarel" ? "pronouns: phasing mode / transport mode" : "pronouns: he / him"}
             </p>
           </div>
-          {persona === "esarel" ? <GamerStats /> : <PlayerStats />}
+          {ego === "esarel" ? <GamerStats /> : <PlayerStats />}
         </div>
       </div>
     </section>
